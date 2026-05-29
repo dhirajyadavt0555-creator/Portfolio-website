@@ -1,0 +1,11 @@
+# Render Blueprint configuration for one-click deployment
+services:
+  - type: web
+    name: dhiraj-sci-fi-portfolio
+    runtime: static
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    routes:
+      - from: /*
+        to: /index.html
+        status: 200
