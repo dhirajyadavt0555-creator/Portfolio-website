@@ -1,0 +1,298 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 5% 100px;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+.glowContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Sci-fi wireframe corner lines */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 24px;
+  height: 24px;
+  border-top: 1px solid var(--gold-dim);
+  border-left: 1px solid var(--gold-dim);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 24px;
+  height: 24px;
+  border-top: 1px solid var(--gold-dim);
+  border-right: 1px solid var(--gold-dim);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Pulse Badge */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-neon);
+  background: rgba(13, 13, 13, 0.85);
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--gold-primary);
+  box-shadow: 0 0 15px var(--gold-glow);
+  text-transform: uppercase;
+}
+
+.pulseDot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--gold-light); /* match pure gold pulse */
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px var(--gold-light);
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(232, 201, 122, 0.4);
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 0 8px rgba(232, 201, 122, 0);
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(232, 201, 122, 0);
+  }
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6.5vw, 5.2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+/* Typewriter role wrapper */
+.typewriterContainer {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  color: var(--gold-primary);
+  min-height: 2rem; /* Avoid layout shifts while typing */
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cursor {
+  display: inline-block;
+  margin-left: 3px;
+  width: 3px;
+  background-color: var(--gold-primary);
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 650px;
+  margin: 0.75rem 0;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* Buttons and CTAs */
+.ctaContainer {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.btnPrimary {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 15px 30px;
+  background-color: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.btnPrimary:hover {
+  background-color: var(--gold-primary);
+  color: var(--bg-primary);
+  box-shadow: 0 0 25px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 15px 30px;
+  background-color: rgba(201, 168, 76, 0.05);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.btnSecondary svg {
+  transition: transform 0.3s ease;
+}
+
+.btnSecondary:hover {
+  color: var(--gold-light);
+  background-color: rgba(201, 168, 76, 0.12);
+  border-color: var(--gold-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(201, 168, 76, 0.15);
+}
+
+.btnSecondary:hover svg {
+  transform: translateY(2px);
+}
+
+/* Bottom Scroll Down Animated Graphic */
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2.5px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  z-index: 2;
+}
+
+.scrollIndicator:hover {
+  color: var(--gold-primary);
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold-primary), transparent);
+  animation: scrollAnim 2s infinite ease-in-out;
+  transform-origin: top;
+}
+
+@keyframes scrollAnim {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+/* Responsive constraints to fully eliminate overlaps */
+@media (max-width: 768px) {
+  .hero {
+    padding: 100px 5% 60px;
+  }
+  
+  .scrollIndicator {
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ctaContainer {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .btnPrimary, .btnSecondary {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Hide scroll lines on mobile to maximize viewport area */
+  .scrollIndicator {
+    display: none;
+  }
+}
+
+/* Hide scroll indicator entirely if the display height is short is laptop/mobile landscape */
+@media (max-height: 780px) {
+  .scrollIndicator {
+    display: none;
+  }
+}

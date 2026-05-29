@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --bg-primary: #050505;          /* deep sci-fi pure black */
+  --bg-secondary: #0d0d0d;        /* card backgrounds */
+  --bg-tertiary: #121212;         /* subtle section contrast */
+  --gold-primary: #C9A84C;        /* rich gold */
+  --gold-light: #E8C97A;          /* hover/highlight gold */
+  --gold-glow: rgba(201, 168, 76, 0.15);  /* glow effect */
+  --gold-dim: rgba(201, 168, 76, 0.3);
+  --gold-bright: #FBEFCD;         /* stark glowing gold */
+  --text-primary: #F5F5F5;        /* crisp white text */
+  --text-secondary: #999999;      /* muted descriptions */
+  --text-dim: #555555;            /* tech parameters */
+  --border: rgba(201, 168, 76, 0.18); /* gold border subtle */
+  --border-neon: rgba(201, 168, 76, 0.5); /* bright neon-gold border */
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Settings */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  /* Subtle gold dot-grid pattern as background texture */
+  background-image: radial-gradient(rgba(201, 168, 76, 0.035) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}
+
+/* Standard Heading styles & Typography variables */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Futuristic cyberpunk framing guides */
+.cyber-panel {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.cyber-panel::before,
+.cyber-panel::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold-primary);
+  pointer-events: none;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 15%, var(--border) 85%, transparent);
+  width: 100%;
+  border: 0;
+  margin: 0;
+}
+
+/* Scroll reveal mechanism */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger reveals */
+.reveal-item:nth-child(2) { transition-delay: 0.1s; }
+.reveal-item:nth-child(3) { transition-delay: 0.2s; }
+.reveal-item:nth-child(4) { transition-delay: 0.3s; }
+.reveal-item:nth-child(5) { transition-delay: 0.4s; }
+.reveal-item:nth-child(6) { transition-delay: 0.5s; }
+
+/* Custom Luxury Scroll Selection */
+::selection {
+  background-color: var(--gold-primary);
+  color: var(--bg-primary);
+}
+
+/* Futuristic Scanline Effect */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.3;
+}

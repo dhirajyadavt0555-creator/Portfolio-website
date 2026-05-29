@@ -1,0 +1,116 @@
+.certifications {
+  padding: 120px 8%;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.labelWrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 60px;
+}
+
+.label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+}
+
+.line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: var(--border);
+}
+
+/* Grid & Horizontal scrolling */
+.listContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .listContainer {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    gap: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+}
+
+.card {
+  background-color: var(--bg-secondary);
+  border-left: 3px solid var(--gold-primary);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transition: var(--transition-smooth);
+}
+
+@media (max-width: 768px) {
+  .card {
+    flex-shrink: 0;
+    width: 290px;
+    scroll-snap-align: start;
+  }
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 168, 76, 0.45);
+  box-shadow: 0 15px 35px var(--gold-glow);
+}
+
+.topLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.badgeIcon {
+  color: var(--gold-primary);
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 5px var(--gold-glow));
+}
+
+.year {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.certName {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.issuer {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .certifications {
+    padding: 80px 5%;
+  }
+}

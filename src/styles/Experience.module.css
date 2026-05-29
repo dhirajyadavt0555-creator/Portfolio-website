@@ -1,0 +1,198 @@
+.experience {
+  padding: 120px 8%;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.labelWrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 60px;
+}
+
+.label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+}
+
+.line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: var(--border);
+}
+
+/* Timeline Layout */
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-left: 45px;
+}
+
+/* Vertical Gold Thread Line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 17px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold-primary), var(--border) 60%, transparent);
+}
+
+.timelineItem {
+  position: relative;
+  margin-bottom: 3.5rem;
+}
+
+.timelineItem:last-child {
+  margin-bottom: 0;
+}
+
+/* Custom Diamond Nodes */
+.diamondNode {
+  position: absolute;
+  left: -39px; /* Centered exactly on the line */
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--gold-primary);
+  transform: rotate(45deg);
+  z-index: 2;
+  box-shadow: 0 0 8px var(--gold-primary);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.timelineItem:hover .diamondNode {
+  background-color: var(--gold-primary);
+  transform: rotate(45deg) scale(1.2);
+}
+
+/* Experience Card */
+.card {
+  background-color: var(--bg-secondary);
+  border-left: 3px solid var(--gold-primary);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 35px 40px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 168, 76, 0.45);
+  box-shadow: 0 15px 35px var(--gold-glow);
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.company {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}
+
+.meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .meta {
+    align-items: flex-start;
+  }
+}
+
+.role {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: 15px 0 20px;
+}
+
+.bulletList {
+  list-style: none; /* We will use custom gold dots */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bulletItem {
+  position: relative;
+  padding-left: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* Custom tiny gold diamond bullet points */
+.bulletItem::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  background-color: var(--gold-primary);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 768px) {
+  .timeline {
+    padding-left: 30px;
+  }
+  
+  .timeline::before {
+    left: 10px;
+  }
+  
+  .diamondNode {
+    left: -25px;
+    top: 15px;
+  }
+  
+  .card {
+    padding: 25px;
+  }
+  
+  .headerRow {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience {
+    padding: 80px 5%;
+  }
+}

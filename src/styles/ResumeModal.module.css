@@ -1,0 +1,491 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(5, 5, 5, 0.96);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5%;
+  backdrop-filter: blur(15px);
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.terminalContainer {
+  width: 100%;
+  max-width: 1100px;
+  height: 85vh;
+  background-color: #080808;
+  border: 1px solid var(--border-neon);
+  box-shadow: 0 0 40px var(--gold-glow);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Header bar with custom cybernetic lights */
+.header {
+  height: 48px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.lights {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.redLight { background-color: #ef4444; box-shadow: 0 0 6px #ef4444; }
+.yellowLight { background-color: #eab308; box-shadow: 0 0 6px #eab308; }
+.greenLight { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
+
+.headerTitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.closeBtn:hover {
+  color: var(--gold-primary);
+  text-shadow: 0 0 5s var(--gold-primary);
+}
+
+/* Decoupled mainframe loader */
+.loaderScreen {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background-color: var(--bg-primary);
+  text-align: center;
+  color: var(--gold-primary);
+}
+
+.loaderTitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.radarGlow {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-primary);
+  margin-bottom: 2rem;
+  animation: spinRadar 3s linear infinite;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radarPulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--gold-primary);
+  animation: radarPulseAnim 1.5s ease-out infinite;
+}
+
+@keyframes spinRadar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radarPulseAnim {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.logBox {
+  width: 100%;
+  max-width: 500px;
+  height: 150px;
+  background-color: #020202;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: #4ade80; /* matrix green logs */
+  text-align: left;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.logLine {
+  margin-bottom: 6px;
+}
+
+/* Content Frame & Switcher */
+.contentArea {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.panelTabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+}
+
+.tabBtn {
+  flex-grow: 1;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border);
+  padding: 14px 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.tabBtn:hover {
+  background-color: rgba(201,168,76,0.05);
+  color: var(--gold-primary);
+}
+
+.activeTabBtn {
+  background-color: var(--bg-primary) !important;
+  color: var(--gold-primary) !important;
+  border-bottom: 2px solid var(--gold-primary);
+}
+
+.tabContent {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 40px;
+  position: relative;
+}
+
+/* MATRIX DROPS CANVAS */
+.matrixCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.25;
+  z-index: 1;
+}
+
+.interactiveContainer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.sciFiHeading {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.4rem;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 100px var(--gold-primary);
+  text-align: center;
+}
+
+.techStatGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.techStatNode {
+  background: rgba(13, 13, 13, 0.85);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.techLabel {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.techValue {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1srem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-top: 4px;
+}
+
+/* Tab 2: Resume Document style */
+.docContainer {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 50px;
+  border-radius: 4px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  max-width: 850px;
+  margin: 0 auto;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.docTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  text-align: center;
+}
+
+.docSubtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 6px;
+  margin-bottom: 25px;
+}
+
+.pdfActionRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-bottom: 25px;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.actionBtn {
+  background-color: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  padding: 10px 20px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.actionBtn:hover {
+  background-color: var(--gold-primary);
+  color: var(--bg-primary);
+  box-shadow: 0 0 15px var(--gold-glow);
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: 25px 0;
+}
+
+.blockSection {
+  margin-bottom: 30px;
+}
+
+.sectionHeading {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--gold-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+  margin-bottom: 18px;
+}
+
+.gridCol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.itemLabel {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.itemValue {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.workBlock {
+  margin-bottom: 20px;
+}
+
+.workHeader {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+
+.company {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+}
+
+.timeline {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.jobTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.bulletList {
+  list-style-type: none;
+  padding-left: 15px;
+}
+
+.bulletDot {
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.bulletDot::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--gold-primary);
+}
+
+/* Print Specific Rules inside Modal for actual physical document output */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .overlay {
+    position: absolute !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  .terminalContainer {
+    box-shadow: none !important;
+    border: none !important;
+    height: auto !important;
+  }
+  .header, .panelTabs, .pdfActionRow {
+    display: none !important;
+  }
+  .docContainer {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: black !important;
+  }
+}
+
+/* Fallback Responsive Settings */
+@media (max-width: 768px) {
+  .terminalContainer {
+    height: 95vh;
+  }
+  .docContainer {
+    padding: 25px;
+  }
+  .gridCol {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .techStatGrid {
+    grid-template-columns: 1fr;
+  }
+  .tabBtn {
+    font-size: 0.65rem;
+    padding: 10px 5px;
+  }
+  .tabContent {
+    padding: 20px;
+  }
+}

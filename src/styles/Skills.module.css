@@ -1,0 +1,197 @@
+.skillsSection {
+  padding: 125px 8%;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.labelWrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 55px;
+}
+
+.label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+}
+
+.line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: var(--border);
+}
+
+/* Featured Section - Top Horizontal Panel */
+.featuredHeader {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.featuredCard {
+  background-color: #0b0b0b;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold-primary);
+  padding: 24px;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.featuredCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 10px 20px var(--gold-glow);
+}
+
+.featuredName {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.progressBarContainer {
+  width: 100%;
+  height: 6px;
+  background-color: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: var(--gold-primary);
+  border-radius: 10px;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 8px var(--gold-primary);
+}
+
+.progressLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* Interactive Category Switcher Grid */
+.switcherGrid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.categoriesPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.categoryBtn {
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-left: 2px solid transparent;
+  padding: 18px 24px;
+  text-align: left;
+  border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.categoryBtn:hover {
+  color: var(--gold-primary);
+  border-color: var(--gold-dim);
+  transform: translateX(4px);
+}
+
+.activeCategoryBtn {
+  background-color: var(--bg-secondary);
+  color: var(--gold-primary) !important;
+  border-color: var(--gold-dim) !important;
+  border-left-color: var(--gold-primary) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Right side grid panel */
+.skillsPillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.skillPill {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.skillPill:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px var(--gold-glow);
+}
+
+@media (max-width: 850px) {
+  .switcherGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .categoriesPanel {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+  }
+  
+  .categoryBtn {
+    flex-shrink: 0;
+    padding: 12px 18px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .skillsSection {
+    padding: 80px 5%;
+  }
+}
